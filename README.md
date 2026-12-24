@@ -1,55 +1,62 @@
-# Portfólio de Gustavo Godoy
+# Portfólio Front-end — React 19 & TypeScript
 
-Site pessoal de Gustavo Godoy (GitHub [Godoy94](https://github.com/Godoy94)), desenvolvedor front-end em São Paulo. A página apresenta uma introdução curta e oito repositórios públicos, com demonstração quando ela já existe.
+Template de portfólio pessoal modernizado (anteriormente `html-portfolio`) para **React 19.3.1**, **TypeScript** e **Vite**, com foco em acessibilidade, responsividade, tema claro/escuro e experiência de navegação fluida em português.
 
-O texto está em português (pt-BR). O contato público é o GitHub, o LinkedIn e o e-mail. Currículo e URL do site no ar continuam marcados como **TODO**. Não há histórico de emprego, anos de experiência nem certificações.
+![Prévia do Portfólio em React](docs/screenshot.png)
+
+## Funcionalidades
+
+- **Alternância de tema claro/escuro:** persistida automaticamente em `localStorage`.
+- **Projetos filtráveis:** filtro por categoria (`Todos`, `React`, `Angular`, `TypeScript`, `Mobile`) combinado com busca textual instantânea.
+- **Seção de habilidades:** competências agrupadas por Front-end Web, Mobile & Arquitetura e Qualidade & Entrega.
+- **Linha do tempo:** histórico profissional e formação acadêmica em ordem cronológica.
+- **Formulário de contato validado:** validação client-side acessível com feedback por campo e confirmação de envio.
 
 ## Stack
 
-HTML, CSS e JavaScript, sem framework e sem etapa de build. A fonte Montserrat vem do Google Fonts. O restante (estilos, foto, logotipos e favicon) fica no repositório.
+- React 19.3.1 + TypeScript 5
+- Vite 6
+- Vitest + Testing Library
+- ESLint 9
+- Lucide React
+- GitHub Actions CI (Node 22)
 
-## Como rodar
+## Estrutura do projeto
 
-Na raiz do projeto:
-
-```bash
-python3 -m http.server 4173
+```text
+src/
+├── components/
+│   ├── ContactSection.tsx   # Formulário de contato com validação
+│   └── ProjectsSection.tsx  # Grid de projetos com filtros e busca
+├── data/
+│   └── portfolioData.ts     # Dados de projetos, skills e trajetória
+├── hooks/
+│   └── useTheme.ts          # Persistência e alternância de tema
+├── types/
+│   └── portfolio.ts         # Tipagens de domínio
+├── utils/
+│   ├── portfolioUtils.ts    # Filtragem de projetos e validação do formulário
+│   └── portfolioUtils.test.ts
+├── App.tsx
+├── App.test.tsx
+└── main.tsx
 ```
 
-Abra [http://localhost:4173](http://localhost:4173).
+## Como executar
 
-Também funciona abrir `index.html` direto no navegador, porque CSS, script e imagens usam caminhos relativos.
+```bash
+# Instalar dependências
+npm install
 
-## Deploy na Vercel
+# Rodar em desenvolvimento
+npm run dev
 
-O site é estático e a `index.html` está na raiz. Não precisa de `vercel.json` nem de comando de build.
+# Executar lint
+npm run lint
 
-1. Importe o repositório `Godoy94/portfolio` na Vercel.
-2. Framework Preset: **Other**.
-3. Deixe Build Command vazio e Output Directory na raiz (`.` ou o padrão da Vercel para site estático).
-4. Faça o deploy.
+# Executar testes
+npm test
 
-## Link no ar
-
-Este portfólio ainda não tem URL pública. Os projetos com demonstração são outros repositórios:
-
-| Projeto | Demonstração | Código |
-| --- | --- | --- |
-| financialEducation | https://financial-education-two.vercel.app | https://github.com/Godoy94/financialEducation |
-| changeColor | https://change-color-three.vercel.app | https://github.com/Godoy94/changeColor |
-| login-html | https://login-html-eight.vercel.app | https://github.com/Godoy94/login-html |
-| myDrums | https://my-drums.vercel.app | https://github.com/Godoy94/myDrums |
-| whatsClone | https://whats-clone-one.vercel.app | https://github.com/Godoy94/whatsClone |
-| appToDo | sem demonstração | https://github.com/Godoy94/appToDo |
-| blog-films | sem demonstração | https://github.com/Godoy94/blog-films |
-| housing-location-project | sem demonstração | https://github.com/Godoy94/housing-location-project |
-
-## O que falta preencher
-
-Antes de enviar o link a recrutadores, substitua estes TODOs em `index.html`:
-
-- **Currículo:** o item marcado `TODO: link do currículo em PDF`.
-- **URL pública do portfólio:** o comentário no `<head>` pede `rel="canonical"`, `og:url` e `og:image` com a URL absoluta, depois do deploy.
-- **Foto:** a imagem atual é `assets/me-img.png`, que já estava no repositório. Troque o arquivo se quiser outra foto e mantenha o texto alternativo.
-
-Não invente cargo, empresa, datas ou certificados. Se quiser uma seção de experiência, escreva só o que for fato.
+# Gerar build de produção
+npm run build
+```
